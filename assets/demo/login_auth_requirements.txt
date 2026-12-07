@@ -1,0 +1,57 @@
+Login Authentication System — Product Requirements
+
+Overview
+
+The Login Authentication System provides users with a secure, session-based way to access
+the SpecFix application. The system exposes three primary routes: a login page, a protected
+dashboard, and a logout endpoint. Access to protected pages is governed by a session cookie
+issued at login time.
+
+Login Page and Form
+
+The application serves a login form at the /login route. The form presents two input fields:
+an email address field and a password field. A submit button labeled "Sign In" initiates the
+authentication request. The page heading reads "Sign in to SpecFix Demo" so users understand
+the context of the form.
+
+Email Validation
+
+The email field is required. If the user submits the form without entering an email address,
+the system displays the error message "Email is required." If an email address is entered but
+does not conform to a valid email format — for example, missing the at-sign or the domain
+suffix — the system displays "Enter a valid email address." A valid address follows the
+pattern user@domain.tld, such as alice@specfix.dev.
+
+Password Validation
+
+The password field is required. If the user submits the form without entering a password, the
+system displays "Password is required." If a password is entered but contains fewer than six
+characters, the system displays "Password must be at least 6 characters." These validations
+run before any credential lookup occurs.
+
+Credential Verification and Successful Login
+
+After passing format validation, the system checks the submitted email and password against
+the set of registered accounts. If the credentials are correct, the system creates a session,
+stores it in a secure HTTP-only cookie named specfix_sample_session, and redirects the user
+to /dashboard. The dashboard page displays a welcome heading that includes the user's display
+name, the user's email address, and their assigned role.
+
+Failed Login
+
+If the submitted credentials do not match any registered account, the system returns the
+login page with the error message "Invalid email or password." The email field is pre-filled
+with the value the user entered so they do not have to retype it.
+
+Dashboard and Session Enforcement
+
+The /dashboard route is protected. When a request arrives without a valid session cookie, the
+system redirects the user to /login. An authenticated user sees a Log Out button on the
+dashboard page.
+
+Logout
+
+When a user clicks Log Out, the system submits a POST request to /logout. The server
+invalidates the session, removes the session cookie, and redirects the user to the login page.
+The login page then displays the informational message "You have been logged out." confirming
+the session has ended.
