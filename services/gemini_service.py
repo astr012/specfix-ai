@@ -94,18 +94,32 @@ class GeminiResponseError(GeminiServiceError):
 
 
 def load_gemini_api_key(env_path: Path = ENV_FILE_PATH) -> str:
-    """Load and validate the Gemini API key from .env or environment variables."""
+    """Load and validate the Gemini API key from .env, environment variables, or Streamlit secrets."""
     if env_path.exists():
         load_dotenv(dotenv_path=env_path, override=False)
 
-    raw_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+    streamlit_key = ""
+    try:
+        import streamlit as st
+
+        streamlit_key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        # Streamlit may be unavailable or have no secrets configured locally.
+        streamlit_key = ""
+
+    raw_key = (
+        os.getenv("GEMINI_API_KEY")
+        or os.getenv("GOOGLE_API_KEY")
+        or streamlit_key
+        or ""
+    )
+
     cleaned = raw_key.strip()
     if not cleaned or cleaned.lower() in PLACEHOLDER_KEYS:
         raise GeminiConfigError(
-            "GEMINI_API_KEY is not configured. Copy .env.example to .env and add a valid Gemini API key."
+            "GEMINI_API_KEY is not configured. Configure it in .env or Streamlit secrets."
         )
     return cleaned
-
 
 class BaseGeminiService:
     """Shared Gemini SDK client management, error mapping, and schema parsing."""
