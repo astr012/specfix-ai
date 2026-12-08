@@ -13,6 +13,7 @@ from src.models.schemas import (
     AmbiguityIssueRecord,
     GherkinGenerationResponse,
     SavedRequirement,
+    GeneratedAcceptanceCriterion,
 )
 
 ACCEPTANCE_CRITERIA_SYSTEM_INSTRUCTION = """

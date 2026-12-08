@@ -385,7 +385,7 @@ def test_playwright_ui_workflow_and_sqlite_persistence(monkeypatch, tmp_path: Pa
         ],
     }
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.session_state["playwright_generator_service"] = PlaywrightGeneratorService(
         client=_FakeClient(pw_payload)
     )
@@ -416,7 +416,7 @@ def test_playwright_ui_workflow_and_sqlite_persistence(monkeypatch, tmp_path: Pa
     assert results[0].execution_status == "Passed"
 
     # Restart verification
-    restarted = AppTest.from_file("app.py")
+    restarted = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     restarted.run(timeout=15)
     assert not restarted.exception
     tc_nav_2 = next(b for b in restarted.sidebar.button if b.key == "nav_Test Cases")

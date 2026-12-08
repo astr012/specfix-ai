@@ -325,7 +325,7 @@ def test_sqlite_and_ui_workflow_editing_approval_download_and_restart(
         ],
     }
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.session_state["acceptance_criteria_service"] = AcceptanceCriteriaService(
         client=_FakeClient(ac_payload)
     )
@@ -385,7 +385,7 @@ def test_sqlite_and_ui_workflow_editing_approval_download_and_restart(
     assert "Given a cart with subtotal 200" in bundle_feature
 
     # Simulate app restart and confirm SQLite persistence
-    restarted = AppTest.from_file("app.py")
+    restarted = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     restarted.run(timeout=15)
     assert not restarted.exception
 

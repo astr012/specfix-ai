@@ -309,7 +309,7 @@ def test_explorer_page_navigation_search_and_related_links(
     db_path, project_id = explorer_db
     _patch_db_path(monkeypatch, db_path)
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.run(timeout=20)
     assert not at.exception
 
@@ -361,7 +361,7 @@ def test_explorer_page_renders_without_projects(monkeypatch, tmp_path: Path) -> 
     db_path = tmp_path / "t5_empty.db"
     _patch_db_path(monkeypatch, db_path)
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.run(timeout=20)
     assert not at.exception
 

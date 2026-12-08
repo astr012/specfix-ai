@@ -620,7 +620,7 @@ def test_review_decision_submitted_via_ui_persists_to_sqlite(
         ],
     }
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.session_state["ambiguity_engine"] = AmbiguityDetectionEngine(
         client=_FakeClient(mock_payload)
     )

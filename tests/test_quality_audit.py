@@ -556,7 +556,7 @@ def test_ui_project_sync_and_criteria_breakdown_persistence(monkeypatch, tmp_pat
         db_path=db_path,
     )
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.run()
     assert not at.exception
 

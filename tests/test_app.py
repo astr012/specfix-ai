@@ -43,7 +43,7 @@ def test_sidebar_navigation_all_pages(monkeypatch, tmp_path: Path) -> None:
     db_path = tmp_path / "ui_nav.db"
     _patch_db_path(monkeypatch, db_path)
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.run()
     assert not at.exception
 
@@ -61,7 +61,7 @@ def test_new_project_button_opens_dialog_and_persists(
     db_path = tmp_path / "ui_create.db"
     _patch_db_path(monkeypatch, db_path)
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.run()
     assert not at.exception
 
@@ -100,7 +100,7 @@ def test_dashboard_open_project_and_no_raw_html_in_markdown(
         db_path=db_path,
     )
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.run(timeout=15)
     assert not at.exception
 

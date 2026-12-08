@@ -353,7 +353,7 @@ def test_code_parity_ui_workflow_and_restart_persistence(
         ],
     }
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.session_state["code_parity_service"] = CodeParityService(client=_FakeClient(mock_payload))
     at.run(timeout=15)
     assert not at.exception
@@ -371,7 +371,7 @@ def test_code_parity_ui_workflow_and_restart_persistence(
     assert persisted[0].parity_status == "IMPLEMENTATION_EVIDENCE_FOUND"
 
     # Restart simulation
-    restarted = AppTest.from_file("app.py")
+    restarted = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     restarted.run(timeout=15)
     assert not restarted.exception
     cp_nav_2 = next(b for b in restarted.sidebar.button if b.key == "nav_Code Parity")

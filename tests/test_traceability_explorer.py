@@ -524,7 +524,7 @@ def test_traceability_explorer_page_renders(monkeypatch, tmp_path: Path) -> None
     connection.init_db(db_path)
     _build_project(db_path)
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.run(timeout=30)
     assert not at.exception
 

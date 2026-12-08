@@ -119,7 +119,7 @@ def test_requirements_ui_empty_input_and_restart_persistence(
     db_path = tmp_path / "req_ui.db"
     _patch_db_path(monkeypatch, db_path)
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.session_state["requirements_analyzer"] = _make_fake_analyzer()
     at.run()
     assert not at.exception
@@ -152,7 +152,7 @@ def test_requirements_ui_empty_input_and_restart_persistence(
     assert not at.exception
 
     # Simulate full app restart by instantiating a brand-new AppTest against same SQLite DB
-    restarted = AppTest.from_file("app.py")
+    restarted = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     restarted.run(timeout=15)
     assert not restarted.exception
 

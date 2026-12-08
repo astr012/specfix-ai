@@ -363,7 +363,7 @@ def test_reports_and_settings_ui_navigation_and_persistence(
         db_path=db_path,
     )
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.run(timeout=15)
     assert not at.exception
 
@@ -405,7 +405,7 @@ def test_reports_and_settings_ui_navigation_and_persistence(
     save_btn.click().run(timeout=15)
     assert not at.exception
 
-    restarted = AppTest.from_file("app.py")
+    restarted = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     restarted.run(timeout=15)
     assert not restarted.exception
     assert get_effective_playwright_timeout(db_path) == 50

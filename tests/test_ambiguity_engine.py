@@ -355,7 +355,7 @@ def test_ai_analysis_ui_workflow_and_restart_persistence(monkeypatch, tmp_path: 
         ],
     }
 
-    at = AppTest.from_file("app.py")
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     at.session_state["ambiguity_engine"] = AmbiguityDetectionEngine(client=_FakeClient(mock_payload))
     at.run(timeout=15)
     assert not at.exception
@@ -385,7 +385,7 @@ def test_ai_analysis_ui_workflow_and_restart_persistence(monkeypatch, tmp_path: 
     assert not at.exception
 
     # Simulate application restart
-    restarted = AppTest.from_file("app.py")
+    restarted = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     restarted.run(timeout=15)
     assert not restarted.exception
 
